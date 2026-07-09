@@ -1,42 +1,45 @@
+import "dotenv/config";
 import express from "express";
-import { config } from "dotenv";
-import cors from "cors"
+import cors from "cors";
 import cookieParser from "cookie-parser";
 import fileUpload from "express-fileupload";
-import { dbConnection } from "./database/dbConnection.js";
 import { errorMiddleware } from "./middlewares/errorMiddleware.js";
-import userRouter from "./router/userRouter.js"
-import messageRouter from "./router/messageRouter.js"
-import appointmentRouter from "./router/appointmentRouter.js"
+import userRouter from "./router/userRouter.js";
+import messageRouter from "./router/messageRouter.js";
+import appointmentRouter from "./router/appointmentRouter.js";
+
+// NOTE: dotenv config and dbConnection are handled in server.js
+// Do NOT call config() or dbConnection() here
 
 const app = express();
 
+// CORS
+console.log("CORS Allowed Origins:", [process.env.FRONTEND_PATIENT, process.env.FRONTEND_ADMIN]);
+app.use(
+  cors({
+    origin: [process.env.FRONTEND_PATIENT, process.env.FRONTEND_ADMIN],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 
-config({ path: "./config/config.env" })
+app.use(cookieParser());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.use(cors(
-    {
-        origin: [process.env.FRONTEND_PATIENT, process.env.FRONTEND_ADMIN],
-        methods: ["GET", "POST", "PUT", "DELETE"],
-        credentials: true
-    }
-))
-
-app.use(cookieParser())
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
-
-app.use(fileUpload({
+app.use(
+  fileUpload({
     useTempFiles: true,
-    tempFileDir: '/tmp/'
-}))
+    tempFileDir: "/tmp/",
+  })
+);
 
-app.use("/api/v1/message", messageRouter)
-app.use("/api/v1/user", userRouter)
-app.use("/api/v1/appointment", appointmentRouter)
+// Routes
+app.use("/api/v1/message", messageRouter);
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/appointment", appointmentRouter);
 
-dbConnection();
-
-app.use(errorMiddleware)
+// Global Error Handler — must be last
+app.use(errorMiddleware);
 
 export default app;

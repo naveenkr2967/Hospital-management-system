@@ -46,7 +46,7 @@ const Sidebar = () => {
 
   const handleLogout = async () => {
     await axios
-      .get("http://localhost:4000/api/v1/user/admin/logout", {
+      .post("http://localhost:4000/api/v1/user/admin/logout", {}, {
         withCredentials: true,
       })
       .then((res) => {
@@ -54,7 +54,7 @@ const Sidebar = () => {
         setIsAuthenticated(false);
       })
       .catch((err) => {
-        toast.error(err.response.data.message);
+        toast.error(err.response?.data?.message || "An error occurred during logout.");
       });
   };
 

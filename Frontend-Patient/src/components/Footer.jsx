@@ -25,10 +25,10 @@ const Footer = () => {
           </div>
           <div>
             <h4>Developed by</h4>
-            <p>Muhammad Fairooz</p>
+            <p>Naveen Kumar</p>
             <div className="social-icons">
               <a
-                href="https://fairooz2150.github.io/Fairooz/"
+                href="https://github.com/naveenkr2967"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -42,14 +42,14 @@ const Footer = () => {
                 <RxLinkedinLogo />
               </a>
               <a
-                href="https://github.com/Fairooz2150"
+                href="https://github.com/naveenkr2967"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <FaGithub />
               </a>
               <a
-                href="https://www.instagram.com/marsh__mell_o/?igsh=MWhwZmI5NDRsMWoxMQ%3D%3D"
+                href=""
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -69,7 +69,7 @@ const Footer = () => {
             </div>
             <div>
             <FaLocationDot/>
-            <span>Kerala, India</span>
+            <span>Greater-Noida, India</span>
             </div>
           </div>
         </div>

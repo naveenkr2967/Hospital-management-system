@@ -50,7 +50,8 @@ To run the Patient Portal of the Hospital Management System locally, follow thes
  1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Fairooz2150/Hospital-Management-System.git
+   git clone https://github.com/naveenkr2967
+   Hospital-Management-System.git
     ```
 
 2. Navigate to the Frontend-Patient folder:
