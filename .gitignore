@@ -25,3 +25,9 @@ Thumbs.db
 # Ignore temporary files
 *.tmp
 *.swp
+
+# Environment files
+.env
+**/.env
+.env.local
+.env.*
